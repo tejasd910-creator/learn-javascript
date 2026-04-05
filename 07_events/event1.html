@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="background-color: #414141; color: white">
+    <h2>Amazing image</h2>
+    <div>
+        <ul id="images">
+            <li><img width="200px" id="photoshop"
+                    src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+                    alt="photoshop"></li>
+            <li><img width="200px" id="japan"
+                    src="https://images.pexels.com/photos/3532553/pexels-photo-3532553.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+                    alt=""></li>
+            <li><img width="200px" id="river"
+                    src="https://images.pexels.com/photos/3532551/pexels-photo-3532551.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+                    alt=""></li>
+            <li><img width="200px" id="owl"
+                    src="https://images.pexels.com/photos/3532552/pexels-photo-3532552.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+                    alt=""></li>
+            <li><img width="200px" id="prayer"
+                    src="https://images.pexels.com/photos/2522671/pexels-photo-2522671.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load"
+                    alt=""></li>
+            <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+    </div>
+</body>
+<script>
+    // document.getElementById('owl').onclick = function(){    // not a ideal approach
+    //     alert('Owl')
+    // }
+
+    //attachEvemt()   // old aproach
+    //jQuery - on  // internet exploer time approach
+
+    // Imp events: type, timestamp, defaultPrevented,
+    // target, toElement, srcElement, currentTarget,
+    // clientX, clientY, screenX, screenY
+    // altkey, ctrlkey, shiftkey, keycode
+
+    // .addEventListener(event, function, eventPropagation) eventPropagation : (false: eventBubblingg - inner to outer) default hai, (true: eventCapturing - outer to inner)
+
+    // document.getElementById('images').addEventListener('click', function (e) {
+    //     console.log("Clicked inside the UL");
+    // }, false)   // have 3 parameter but default false so people don't write 3rd one
+
+    // document.getElementById('owl').addEventListener('click', function (e) {
+    //     console.log("owl Clicked");
+    //     e.stopPropagation();
+    // }, false)
+    // document.getElementById('google').addEventListener('click', function (e) {
+    //     console.log("google Clicked");
+    //     e.preventDefault();
+    //     e.stopPropagation();
+    // }, false)
+
+    // Task - click image to make it disappear
+    document.querySelector('#images').addEventListener('click', function (e) {
+        console.log(e.target.parentNode);
+
+        if (e.target.tagName === 'IMG') {
+            console.log(e.target.id);
+            
+            let removeIt = e.target.parentNode
+            removeIt.remove()
+            /* OR
+            removeIt.parentNode.removeChild(removeIt) */
+        }
+    }, false)
+</script>
+
+</html>

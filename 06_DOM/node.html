@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai aur code</title>
+</head>
+<body style="background-color: #212121; color: #fff;">
+    
+</body>
+<script>
+    const div = document .createElement('div') // div element is created
+    console.log(div);
+    div.className = "main" // giving div class as main
+    div.id = Math.round(Math.random() * 10 + 1) // giving div id as a random number 
+    div.setAttribute("title", "generate title")
+    div.style.backgroundColor = 'green'
+    div.style.padding = "12px"
+    // div.innerText = "Chai aur Code" // also a correct method of writing tet but it overwrite the current text which is not good
+
+    const addText = document.createTextNode("Chai aur Code") // here we are creating our own nodelist
+    div.appendChild(addText)
+
+    document.body.appendChild(div)
+</script>
+</html>

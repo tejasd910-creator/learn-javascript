@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai aur Code || DOM</title>
+</head>
+
+<body style="background-color: #212121; color: #fff;">
+    <ul class="language">
+        <li>Javascript</li>
+    </ul>
+</body>
+<script>
+    // Adding Element
+    // prefer using appendchild over innerHTML is a very professional approach
+    function addLanguage(langName) {
+        const li = document.createElement('li');
+        li.innerHTML = `${langName}` // requires to traverse whole tree and is not optimized
+        document.querySelector('.language').appendChild(li)
+    }
+    addLanguage("python")
+    addLanguage("typescript")
+
+    function addOptiLanguage(langName) { //bit optimized method
+        const li = document.createElement('li');
+        li.appendChild(document.createTextNode(langName))  //don't travers but create a textnode and save a lot of time in heavy projects.
+        document.querySelector('.language').appendChild(li)
+    }
+    addOptiLanguage('golang')
+
+    // Edit_1
+    const secondLang = document.querySelector("li:nth-child(2)")
+    //    secondLang.innerHTML = "Mojo" // still not good approach for heavy project
+    const newli = document.createElement('li')
+    newli.textContent = "Mojo"
+    secondLang.replaceWith(newli)
+
+    //edit_2
+    const firstLang = document.querySelector("li:first-child")
+    firstLang.outerHTML = '<li>Typescript</li>'
+
+    //remove
+    const lastLang = document.querySelector("li:last-child")
+    lastLang.remove()
+</script>
+
+</html>
